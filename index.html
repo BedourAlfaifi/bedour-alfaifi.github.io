@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bedour Alfaifi | BI & Data Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg: #0a1112;           
+            --surface: #111b1d;      
+            --primary: #5f9ea0;      
+            --text-main: #e0e6e7;    
+            --text-muted: #a0b0b2;   
+            --border: #1a2a2d;
+            --nav-bg: rgba(10, 17, 18, 0.9);
+        }
+
+        [data-theme="light"] {
+            --bg: #ffffff;           
+            --surface: #fafafa;      
+            --primary: #0f4c5c;      
+            --text-main: #1a1a1a;    
+            --text-muted: #666666;   
+            --border: #f0f0f0;
+            --nav-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; transition: background 0.3s ease, color 0.3s ease; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        nav {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .logo span { color: var(--primary); font-weight: 300; }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-left: 20px;
+            background: none;
+            border: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0 10%;
+            text-align: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 5vw, 3rem); 
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 40px;
+        }
+
+        .btn-group { display: flex; justify-content: center; gap: 15px; }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 1.2px;
+            display: inline-block;
+            text-transform: uppercase;
+        }
+
+        .btn-primary { background: var(--primary); color: var(--bg); border: 1px solid var(--primary); }
+        .btn-primary:hover { opacity: 0.9; }
+
+        .btn-outline { border: 1px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: rgba(95, 158, 160, 0.1); }
+
+        /* MY PROJECTS SECTION */
+        section { padding: 100px 10%; }
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            display: block;
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            padding: 40px;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+
+        .project-card h3 { 
+            font-size: 1.4rem; 
+            margin-bottom: 15px; 
+            color: var(--text-main);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .project-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 25px; }
+
+        .tag {
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            background: rgba(95, 158, 160, 0.1);
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+
+        footer {
+            padding: 60px 10%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .social-links a { color: var(--text-muted); margin: 0 10px; text-decoration: none; font-size: 1.2rem; }
+        .social-links a:hover { color: var(--primary); }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: 1s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .btn-group { flex-direction: column; width: 100%; gap: 12px; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <a href="#" class="logo">BEDOUR <span>ALFAIFI</span></a>
+        <div style="display: flex; align-items: center;">
+            <div style="font-size: 0.65rem; font-weight: 600; letter-spacing: 2px; color: var(--text-muted);">BI & DATA ANALYTICS</div>
+            <button class="theme-toggle" id="theme-button" title="Toggle Mode">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container reveal">
+            <h1>Business Intelligence <br>through Data Intelligence.</h1>
+            <p>Specializing in modern data modeling and strategic visualizations that transform raw information into organizational growth.</p>
+            <div class="btn-group">
+                <a href="#work" class="btn btn-primary">MY PROJECTS</a>
+                <a href="#contact" class="btn btn-outline">GET IN TOUCH</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="work">
+        <span class="section-label">MY PROJECTS</span>
+        <div class="project-grid">
+            
+            <div class="project-card reveal">
+                <span class="tag">Analytics</span>
+                <h3 style="margin-top:15px;">Project Title One</h3>
+                <p>Highlight your main achievements in this project. Mention the business problem you solved and the technical tools involved.</p>
+                <div style="margin-top:15px;">
+                    <span class="tag">Power BI</span>
+                    <span class="tag">DAX</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal">
+                <span class="tag">Data Storytelling</span>
+                <h3 style="margin-top:15px;">Project Title Two</h3>
+                <p>Describe how you transformed complex data into an easy-to-understand visual story for stakeholders.</p>
+                <div style="margin-top:15px;">
+                    <span class="tag">SQL</span>
+                    <span class="tag">Excel</span>
+                </div>
+            </div>
+
+            </div>
+    </section>
+
+    <footer id="contact">
+        <div class="social-links" style="margin-bottom: 20px;">
+            <a href="https://www.linkedin.com/in/b-al-fifi" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:alfaifi.bedour@gmail.com" title="Email"><i class="far fa-envelope"></i></a>
+        </div>
+        <p style="font-size: 0.65rem; letter-spacing: 2px; color: var(--text-muted); text-transform: uppercase;">
+            &copy; 2026 Bedour Alfaifi | Precise Data Solutions
+        </p>
+    </footer>
+
+    <script>
+        const themeButton = document.getElementById('theme-button');
+        const themeIcon = document.getElementById('theme-icon');
+        const body = document.body;
+
+        themeButton.addEventListener('click', () => {
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                themeIcon.classList.replace('fa-sun', 'fa-moon');
+            } else {
+                body.setAttribute('data-theme', 'light');
+                themeIcon.classList.replace('fa-moon', 'fa-sun');
+            }
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>
